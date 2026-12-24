@@ -17,7 +17,6 @@
 - [A. Dev team: fix now](#a-dev-team-fix-now)
 - [B. DevOps: please confirm](#b-devops-please-confirm)
 - [C. After this deployment](#c-after-this-deployment)
-- [What was not checked](#what-was-not-checked)
 
 ---
 
@@ -98,8 +97,6 @@ The `enc` part converts special characters in the user name and password, so the
 | App: AI features, if used | `LLM_PROVIDER` and that provider's key |
 | Agent | `IAMP_HTTP_TLS_CERT`<br>`IAMP_HTTP_TLS_KEY`<br>`IAMP_HTTP_TOKENS` |
 
-> 🔒 Please only say which settings are missing. Don't send passwords or keys by email.
-
 ---
 
 ## C. After this deployment
@@ -126,9 +123,3 @@ The database exists, but the agent still keeps its data in memory. **The order m
 > ⚠️ If step 3 is done before step 1, the agent won't start.
 
 DevOps should also confirm that the agent can reach the database, and that it has its own user with access only to the `agent` database.
-
----
-
-## What was not checked
-
-This list comes from the code and the emails. The AWS account and the Terraform repo were not opened, so the items in section B need a confirmation from DevOps.
