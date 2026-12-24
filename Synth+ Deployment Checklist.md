@@ -84,7 +84,7 @@ The `enc` part converts special characters in the username and password, so they
   | Port | `8080` |
 
 - [ ] **Certificate:** is the renewed certificate attached to the app's load balancer? Open the app's address in a browser and check the new expiry date.
-- [ ] **Branches:** does the `quality` branch still deploy to QA? If so, it could overwrite the new version.
+- [ ] **Branches:** does the `quality` branch still deploy to QA Service? If so, it could overwrite the new version.
 - [ ] **`IAMP_TOOL_HOST_URL`:** please leave it unset for now. The app doesn't serve that address yet, so the agent would fail to start.
 - [ ] **Settings:** does Terraform have everything in the table below?
 
