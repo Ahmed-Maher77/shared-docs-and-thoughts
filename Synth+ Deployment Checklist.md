@@ -1,4 +1,4 @@
-# Synth+ deployment: what to fix and configure
+<img width="1220" height="276" alt="image" src="https://github.com/user-attachments/assets/22422bc0-b3ec-452c-a8c4-c558ec59cba1" /># Synth+ deployment: what to fix and configure
 
 > **In short:** the database migration image is blocking the deployment. Once we fix it and the settings are confirmed, the app and the agent can be deployed. Connecting them to each other comes later.
 
@@ -66,7 +66,7 @@ CMD enc() { printf %s "$1" | od -An -v -tx1 | tr -d ' \n' | sed 's/../%&/g'; }; 
     && echo 'Database migrations completed successfully'
 ```
 
-The `enc` part converts special characters in the user name and password, so they don't break the address.
+The `enc` part converts special characters in the username and password, so they don't break the address => but if they don't contain any of those special characters we can remove that part from the command
 
 > ⚠️ **Not tested yet with the real image.** Run it on an empty database first.
 
