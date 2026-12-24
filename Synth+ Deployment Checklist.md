@@ -1,4 +1,3 @@
-<img width="1220" height="276" alt="image" src="https://github.com/user-attachments/assets/22422bc0-b3ec-452c-a8c4-c558ec59cba1" /># Synth+ deployment: what to fix and configure
 
 > **In short:** the database migration image is blocking the deployment. Once we fix it and the settings are confirmed, the app and the agent can be deployed. Connecting them to each other comes later.
 
