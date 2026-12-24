@@ -86,6 +86,15 @@ The `enc` part converts special characters in the username and password, so they
 - [ ] **Certificate:** is the renewed certificate attached to the app's load balancer? Open the app's address in a browser and check the new expiry date.
 - [ ] **Branches:** does the `quality` branch still deploy to QA Service? If so, it could overwrite the new version.
 - [ ] **`IAMP_TOOL_HOST_URL`:** please leave it unset for now. The app doesn't serve that address yet, so the agent would fail to start.
+```
+## Explanation:
+Why would the agent fail to start?
+If the agent has the number, it calls it as soon as it starts, to ask "which tools do you have?"
+| Setting | What the agent does | Result |
+|-----------------------|-------------------------------------------|-------------------------|
+| Set now               | Calls the app and gets no valid answer    | Stops with an error ❌ |
+| Unset (not added)     | Doesn't call anyone                       | Starts normally ✅     |
+```
 - [ ] **Settings:** does Terraform have everything in the table below?
 
 | Used by | Settings |
