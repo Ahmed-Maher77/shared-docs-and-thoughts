@@ -109,9 +109,33 @@ If the agent has the number, it calls it as soon as it starts, to ask "which too
 
 ## C. After this deployment
 
-### 1. Connect the app and the agent
+### 1. Connect the app and the agent with Entra ID
 
-The code isn't written yet. The design uses Entra ID, so both services must be registered there first.
+The emails only mention shared tokens, and nothing in them says the Entra ID registrations exist. The plan is to use Entra ID in both directions, once DevOps confirms it.
+
+- [ ] **DevOps:** confirm that Entra ID works with the AWS setup. The app and the agent both need outbound internet access to `login.microsoftonline.com`.
+- [ ] **IT:** create the two registrations below. An Entra ID administrator then gives each one the other's role.
+- [ ] **IT and DevOps:** save both client secrets in AWS Secrets Manager, and name one person who renews them.
+- [ ] **Dev team:** build the Entra ID part in the app and in the agent.
+- [ ] **DevOps:** add the settings below in Terraform.
+
+| Registration | Role it defines | Who needs that role |
+|---|---|---|
+| `synthplus-app` | `AgentTools.Call` | The agent, to call the app |
+| `chemsynth-agent` | `Runs.Manage` | The app, to call the agent |
+
+These are separate from the app's user sign-in settings (`AZURE_AD_...`).
+
+| Used by | Purpose | Settings |
+|---|---|---|
+| App (planned names) | Sign in to call the agent | `AGENT_ENTRA_TENANT`<br>`AGENT_ENTRA_CLIENT_ID`<br>`AGENT_ENTRA_CLIENT_SECRET`<br>`AGENT_ENTRA_SCOPE` |
+| App (planned names) | Check calls from the agent | `AGENT_TOOLS_ENTRA_AUDIENCE`<br>`AGENT_TOOLS_ENTRA_ROLE`<br>`AGENT_TOOLS_ENTRA_CALLERS` |
+| Agent | Check calls from the app | `IAMP_HTTP_ENTRA_TENANT`<br>`IAMP_HTTP_ENTRA_AUDIENCE`<br>`IAMP_HTTP_ENTRA_ROLE`<br>`IAMP_HTTP_ENTRA_CALLERS` |
+| Agent | Sign in to call the app | `IAMP_TOOL_HOST_ENTRA_TENANT`<br>`IAMP_TOOL_HOST_ENTRA_CLIENT_ID`<br>`IAMP_TOOL_HOST_ENTRA_SCOPE`<br>`IAMP_TOOL_HOST_ENTRA_CLIENT_SECRET` |
+
+> ⚠️ Keep `IAMP_HTTP_TOKENS` for the first deployment, because the agent can't start without it today. Remove it when the `IAMP_HTTP_ENTRA_...` settings are added: the agent won't start with both.
+
+With Entra ID, `AGENT_TOKEN` and `IAMP_TOOL_HOST_TOKEN` are not needed.
 
 ### 2. Use the `agent` database
 
